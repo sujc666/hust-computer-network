@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36518.9
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "SR", "Windows VS2017\SR\SR.vcxproj", "{0310142A-E2FF-40D7-AEFF-8008F9E4CE37}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "GBN", "Windows VS2017\GBN\StopWait.vcxproj", "{B9E23A03-9974-40AE-9555-138B5F2FEDA4}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "TCP", "Windows VS2017\TCP\TCP.vcxproj", "{CDED3AED-0534-4C46-A379-6809A5578D94}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x86 = Debug|x86
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{0310142A-E2FF-40D7-AEFF-8008F9E4CE37}.Debug|x86.ActiveCfg = Debug|Win32
+		{0310142A-E2FF-40D7-AEFF-8008F9E4CE37}.Debug|x86.Build.0 = Debug|Win32
+		{0310142A-E2FF-40D7-AEFF-8008F9E4CE37}.Release|x86.ActiveCfg = Release|Win32
+		{0310142A-E2FF-40D7-AEFF-8008F9E4CE37}.Release|x86.Build.0 = Release|Win32
+		{B9E23A03-9974-40AE-9555-138B5F2FEDA4}.Debug|x86.ActiveCfg = Debug|Win32
+		{B9E23A03-9974-40AE-9555-138B5F2FEDA4}.Debug|x86.Build.0 = Debug|Win32
+		{B9E23A03-9974-40AE-9555-138B5F2FEDA4}.Release|x86.ActiveCfg = Release|Win32
+		{B9E23A03-9974-40AE-9555-138B5F2FEDA4}.Release|x86.Build.0 = Release|Win32
+		{CDED3AED-0534-4C46-A379-6809A5578D94}.Debug|x86.ActiveCfg = Debug|Win32
+		{CDED3AED-0534-4C46-A379-6809A5578D94}.Debug|x86.Build.0 = Debug|Win32
+		{CDED3AED-0534-4C46-A379-6809A5578D94}.Release|x86.ActiveCfg = Release|Win32
+		{CDED3AED-0534-4C46-A379-6809A5578D94}.Release|x86.Build.0 = Release|Win32
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {3DB30D46-B097-472A-8335-5E6DBCAE4CD4}
+	EndGlobalSection
+EndGlobal

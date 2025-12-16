@@ -1,0 +1,52 @@
+#include "stdafx.h"
+#include "Global.h"
+#include "TCPRdtReceiver.h"
+
+
+TCPRdtReceiver::TCPRdtReceiver() :expectSequenceNumberRcvd(0), seqLen(8)
+{
+	lastAckPkt.acknum = -1; //初始状态下，上次发送的确认包的确认序号为-1，使得当第一个接受的数据包出错时该确认报文的确认号为-1
+	lastAckPkt.checksum = 0;
+	lastAckPkt.seqnum = -1;	//忽略该字段
+	for (int i = 0; i < Configuration::PAYLOAD_SIZE; i++) {
+		lastAckPkt.payload[i] = '.';
+	}
+	lastAckPkt.checksum = pUtils->calculateCheckSum(lastAckPkt);
+}
+
+
+TCPRdtReceiver::~TCPRdtReceiver()
+{
+}
+
+
+void TCPRdtReceiver::receive(const Packet& packet) {
+	bool flag = false;
+	int checkSum = pUtils->calculateCheckSum(packet);
+
+	if (checkSum == packet.checksum && this->expectSequenceNumberRcvd == packet.seqnum) { //检查校验和以及序号是否是接收方期待的
+		flag = true;
+		pUtils->printPacket("接收方正确收到发送方的报文", packet);
+
+		Message msg;
+		memcpy(msg.data, packet.payload, sizeof(packet.payload));
+		pns->delivertoAppLayer(RECEIVER, msg); //Simplified TCP，接收方窗口为1，收到包就将msg递交给上层应用
+
+		lastAckPkt.acknum = packet.seqnum; //确认报文的ack等于收到报文的seqnum
+		lastAckPkt.checksum = pUtils->calculateCheckSum(lastAckPkt);
+		pUtils->printPacket("接收方发送确认报文", lastAckPkt);
+		pns->sendToNetworkLayer(SENDER, lastAckPkt); //调用模拟网络环境的sendToNetworkLayer，通过网络层发送确认报文到对方
+
+		this->expectSequenceNumberRcvd = (this->expectSequenceNumberRcvd + 1) % this->seqLen; //更新下一个期待的packet序号，接收序号在0~7之间切换
+	}
+	else if (checkSum != packet.checksum) {
+		pUtils->printPacket("报文损失", packet);
+	}
+	else {
+		pUtils->printPacket("不是接收方期待的报文", packet);
+	}
+	if (flag == false) {
+		pUtils->printPacket("接收方重新发送上次的确认报文", lastAckPkt);
+		pns->sendToNetworkLayer(SENDER, lastAckPkt); //调用模拟网络环境的sendToNetworkLayer，通过网络层发送上次的确认报文
+	}
+}

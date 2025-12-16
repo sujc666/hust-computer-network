@@ -1,0 +1,2 @@
+E:\计网\lab\lab1\Server\Debug\Server.exe
+E:\ComputerNetwork\lab\lab1\Server\Debug\Server.exe

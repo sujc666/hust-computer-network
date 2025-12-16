@@ -1,0 +1,1 @@
+在VS2022开发，先修改config.txt中的网页文件路径，接着导入server.sln，直接编译并执行main.cpp
